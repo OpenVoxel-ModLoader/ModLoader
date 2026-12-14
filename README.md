@@ -6,13 +6,13 @@
 
 A mod system for [OpenVoxel](https://open-voxel.net) that never modifies the game: the client
 loader is a Java agent injected into the **official launcher**, and the server side runs the game's
-own server headless with a core plugin. Current release: **ModLoader 1.2.0-pre1 for game
+own server headless with a core plugin. Current release: **ModLoader 1.2.0 for game
 `0.0.8-Debug`** (servers and clients must run the same game build).
 
 | Repository | What | Release file |
 |------------|------|--------------|
-| [ModLoader-Client](https://github.com/OpenVoxel-ModLoader/ModLoader-Client) | Client loader: Minecraft-style UI, Creative/Survival, crafting, chests, skins, chat, controls, resource packs, languages, mod API. | `ModLoader-v1.2.0-pre1-vgame-0.0.8-client.jar` |
-| [ModLoader-Server](https://github.com/OpenVoxel-ModLoader/ModLoader-Server) | Dedicated server for 0.0.8-Debug (headless `GameServer` boot) + core plugin + plugin API, start scripts with an interactive console. | `ModLoader-v1.2.0-pre1-vgame-0.0.8-Debug-server.jar` |
+| [ModLoader-Client](https://github.com/OpenVoxel-ModLoader/ModLoader-Client) | Client loader: Minecraft-style UI, Creative/Survival, crafting, chests, skins, chat, controls, resource packs, languages, mod API. | `ModLoader-v1.2.0-vgame-0.0.8-client.jar` |
+| [ModLoader-Server](https://github.com/OpenVoxel-ModLoader/ModLoader-Server) | Dedicated server for 0.0.8-Debug (headless `GameServer` boot) + core plugin + plugin API, start scripts with an interactive console. | `ModLoader-v1.2.0-vgame-0.0.8-Debug-server.jar` |
 | [ModLoader-ModsExamples](https://github.com/OpenVoxel-ModLoader/ModLoader-ModsExamples) | Example client mods (hello, HUD clock, block counter). | `hello-mod.jar`, `hud-clock.jar`, `block-counter.jar` |
 | [ModLoader-Server-Example](https://github.com/OpenVoxel-ModLoader/ModLoader-Server-Example) | Example server plugin (Hunger Games mini-game using the ModLoader API). | `HungerGames.jar` |
 | [openvoxel-modloader.github.io](https://github.com/OpenVoxel-ModLoader/openvoxel-modloader.github.io) | Docs & tutorials site (EN/ES): https://openvoxel-modloader.github.io/ | — |
@@ -35,7 +35,7 @@ own server headless with a core plugin. Current release: **ModLoader 1.2.0-pre1 
 2. Download the server jar into `ModLoader-Server/dist/` (or it is built on first start), put plugins into `mods/`.
 3. Run `start.bat` / `start.ps1` (Windows) or `./start.sh` (Linux/macOS); the window is a console
    (`help`, `say`, `players`, `save`, `stop`). Options: `--port`, `--world`, `--seed`, `--online-mode`.
-   Or `java -jar ModLoader-v1.2.0-pre1-vgame-0.0.8-Debug-server.jar --help`.
+   Or `java -jar ModLoader-v1.2.0-vgame-0.0.8-Debug-server.jar --help`.
 
 `scripts/setup.bat` / `scripts/setup.sh` clone every repository side by side.
 
@@ -60,7 +60,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [CHANGELOG.md](CHANGELOG.md
 
 Sistema de mods para [OpenVoxel](https://open-voxel.net) que nunca modifica el juego: el cliente es
 un agente Java inyectado en el **launcher oficial** y el servidor ejecuta el servidor propio del
-juego sin ventana, con un plugin núcleo. Versión actual: **ModLoader 1.2.0-pre1 para el juego
+juego sin ventana, con un plugin núcleo. Versión actual: **ModLoader 1.2.0 para el juego
 `0.0.8-Debug`** (servidor y clientes deben usar la misma build).
 
 **Servidor:** el juego 0.0.8-Debug ya no trae jar de servidor; ModLoader-Server lo arranca

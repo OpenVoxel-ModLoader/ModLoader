@@ -1,5 +1,51 @@
 # Change log
 
+## 2026-12-14 — OpenVoxel ModLoader 1.2.0 (client + server, stable, game 0.0.8-Debug)
+
+First stable release for game 0.0.8-Debug. It contains everything in 1.2.0-pre1 (below) plus:
+
+**EN — client**
+
+- Mobs, dropped items and the item in your hand are drawn in first person again (they only showed with F5:
+  the game leaves its UI shader bound after drawing the crosshair).
+- `ModContext.giveItem` asks the server (`/give`, with its permission and cheat checks) instead of the old
+  client inventory, which no longer exists. `ModContext.registerRecipe` is deprecated: crafting runs on the
+  server, use `CraftingRecipes` in a server plugin.
+- Full Javadoc: every package, the mod API first, with an overview and an example
+  (<https://openvoxel-modloader.github.io/javadoc/client/index.html>).
+
+**EN — server**
+
+- `CraftingRecipes` plugin API: `shaped(result, count, pattern, keys...)`, `remove(id)`, `ids()`; online
+  ModLoader clients get the new list right away.
+- Full Javadoc: every package, the plugin API first, with an overview and an example
+  (<https://openvoxel-modloader.github.io/javadoc/server/index.html>).
+
+**Both**
+
+- Release zips are built with `tar`, so the `logs`, `mods` and `plugins` folders unzip as folders on Linux
+  (the 1.2.0-pre1 zips had backslashes in their entry names).
+
+**ES — cliente**
+
+- Los mobs, los ítems en el suelo y el ítem en la mano vuelven a verse en primera persona (solo salían con
+  F5: el juego deja activo su shader de interfaz después de dibujar la mira).
+- `ModContext.giveItem` se lo pide al servidor (`/give`, con sus permisos y trucos) en vez de al inventario
+  antiguo del cliente, que ya no existe. `ModContext.registerRecipe` queda obsoleto: el crafteo es del
+  servidor, usa `CraftingRecipes` en un plugin de servidor.
+- Javadoc completo: todos los paquetes, primero la API de mods, con portada y ejemplo.
+
+**ES — servidor**
+
+- API `CraftingRecipes` para plugins: `shaped(resultado, cantidad, patrón, claves...)`, `remove(id)`,
+  `ids()`; los clientes ModLoader conectados reciben la lista nueva al momento.
+- Javadoc completo: todos los paquetes, primero la API de plugins, con portada y ejemplo.
+
+**Ambos**
+
+- Los zip se generan con `tar`, así que `logs`, `mods` y `plugins` se descomprimen como carpetas en Linux
+  (los zip de 1.2.0-pre1 tenían barras invertidas en los nombres).
+
 ## 2026-12-14 — OpenVoxel ModLoader 1.2.0-pre1 (client + server, pre-release, game 0.0.8-Debug)
 
 Update the client and the server together: 1.2.0 moves items, inventory, drops, crafting and containers to the
