@@ -1,5 +1,44 @@
 # Change log
 
+## 2026-12-14 — OpenVoxel ModLoader 1.2.0-pre1 (server, pre-release, game 0.0.8-Debug)
+
+**EN**
+
+- Dedicated server for game **0.0.8-Debug**: the game jar no longer has `ServerMain`, so
+  ModLoader-Server ships `ServerBoot` (`java -jar ModLoader-v1.2.0-pre1-vgame-0.0.8-Debug-server.jar`
+  or the start scripts). It runs the game's own `GameServer` headless with the unmodified game jar:
+  world folder (same format as singleplayer saves), `--port`, `--world`, `--seed`, `--online-mode`,
+  `--auth-server`, `--server-id`, `--save-interval`, stdin console, autosave, clean shutdown that saves
+  the world. `plugins/ModLoader-core.jar` (descriptor only) lets plugins `depend` on `ModLoader`.
+  Start scripts for Windows (`start.bat`/`start.ps1`) and Linux/macOS (`start.sh`).
+- Native items: the 55 ModLoader items (tools, swords, armor, food, materials, crafting table, chest,
+  bed) are registered as real game materials with textures, synced to every client by the game.
+  Server-side food (eat to heal), sword melee on swing, tool/weapon durability (NBT `modloader:damage`).
+- `/give [player] <item> [count]` replaces the native one with permissions and other-player targets;
+  `/items [filter]`; `/save`; `/version` shows game, ModLoader and client.
+- Plugin API `com.happyuky7.openvoxelmoding.server.api`: `ModLoader.command(...)` builder (permission,
+  usage, aliases, player-only, per-argument Tab completion), `ModItems` (declare native items once),
+  `Tasks`/`Task` (later, every, countdown), `Configs`, titles / action bar / sidebar, MOTD and max
+  players, placeholders, `saveWorld`, events `ModdedClientJoinEvent` and `PlayerMeleeEvent`.
+- Control channel additions (`ML:` lines): `comp` (Tab completion answers to `/mlcomplete`), `title`,
+  `actionbar`, `sidebar`; `/mluse` (right-click in the air). The old `give` message is no longer sent.
+- ModLoader-Server-Example (HungerGames 0.2.0) rewritten on the new API.
+
+**ES**
+
+- Servidor dedicado para el juego **0.0.8-Debug**: el jar del juego ya no tiene `ServerMain`, así que
+  ModLoader-Server incluye `ServerBoot` (`java -jar ...-server.jar` o los scripts de inicio). Ejecuta el
+  `GameServer` del propio juego sin ventana y sin modificar el jar: carpeta de mundo (mismo formato que
+  los mundos de un jugador), `--port`, `--world`, `--seed`, `--online-mode`, consola, autoguardado y
+  apagado limpio que guarda el mundo. Scripts para Windows y Linux/macOS.
+- Ítems nativos: los 55 ítems del ModLoader se registran como materiales reales del juego con sus
+  texturas y llegan a todos los clientes. Comer, golpe con espada y durabilidad en el servidor.
+- `/give [jugador] <ítem> [cantidad]` con permisos, `/items`, `/save`.
+- API para plugins: constructor de comandos con autocompletado, `ModItems`, `Tasks`, `Configs`,
+  títulos / action bar / sidebar, MOTD, `ModdedClientJoinEvent` y `PlayerMeleeEvent`.
+- Canal de control: mensajes nuevos `comp`, `title`, `actionbar`, `sidebar` y `/mluse`.
+- Ejemplo HungerGames 0.2.0 reescrito con la nueva API.
+
 ## 2026-10-18 — OpenVoxel ModLoader 1.1.0-pre3 (client + server, pre-release)
 
 - Native blocks: `ctx.nativeBlock(id)...register()` adds real `BlockType` constants (BlockType `<clinit>` extended
