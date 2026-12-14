@@ -1,8 +1,32 @@
 # Change log
 
-## 2026-12-14 — OpenVoxel ModLoader 1.2.0-pre1 (server, pre-release, game 0.0.8-Debug)
+## 2026-12-14 — OpenVoxel ModLoader 1.2.0-pre1 (client + server, pre-release, game 0.0.8-Debug)
 
-**EN**
+Update the client and the server together: 1.2.0 moves items, inventory, drops, crafting and containers to the
+game's own (server-side) systems, so a 1.2.0 client needs a 1.2.0 server (singleplayer included, see below).
+
+**EN — client**
+
+- Works on **0.0.8-Debug**: block placement and the version check fixed (the game no longer has `Protocol.VERSION`;
+  the build id comes from the game).
+- **Native inventory**: the ModLoader inventory, hotbar and drops are gone; the client shows the game's own and the
+  server owns them, so mod items no longer desync, vanish or duplicate. Hunger and armor are drawn over the native
+  hearts and hotbar.
+- **Server mods in singleplayer**: the integrated server loads the ModLoader server core (`instance/server`) and the
+  plugins in `instance/plugins`, so singleplayer has the same items, crafting, chests and commands as a server.
+- **Inventory screen (I)**: the game's inventory screen turns the window grey in 0.0.8-Debug (also without mods);
+  ModLoader opens its own screen on the native inventory (left / right / Shift click, Q and Ctrl+Q drop, number keys,
+  button to crafting).
+- **Crafting (C)** with the server's recipes: 2x2 anywhere, everything at a crafting table; shows what you can make
+  and what is missing; click 1, right click 8, Shift all.
+- Chest, crafting table and bed are placed and used through the server (`/mlplace`, `/mlinteract`): native chest
+  window saved with the world, bed sets the respawn point, breaking them gives the item back.
+- Loot: blocks drop again (grass → dirt, ores → material, pickaxe needed for stone and ores); pig and zombie loot is
+  dropped by the server.
+- Titles, action bar, sidebar and Tab completion of server commands.
+- For mod developers: `-Dml.autostart=<world>`, `-Dml.autorun="/a;/b"`, `/mlinv`.
+
+**EN — server**
 
 - Dedicated server for game **0.0.8-Debug**: the game jar no longer has `ServerMain`, so
   ModLoader-Server ships `ServerBoot` (`java -jar ModLoader-v1.2.0-pre1-vgame-0.0.8-Debug-server.jar`
@@ -22,9 +46,28 @@
   players, placeholders, `saveWorld`, events `ModdedClientJoinEvent` and `PlayerMeleeEvent`.
 - Control channel additions (`ML:` lines): `comp` (Tab completion answers to `/mlcomplete`), `title`,
   `actionbar`, `sidebar`; `/mluse` (right-click in the air). The old `give` message is no longer sent.
+- Crafting on the native inventory (`/mlcraft`, recipe list sent to ModLoader clients), chests as native containers
+  saved with the world, beds, `/mlplace` for ModLoader blocks (`ModItems.Builder.placesBlock`), block loot,
+  `/clear [player] [item]`, singleplayer host is op (honours the world's cheats setting).
 - ModLoader-Server-Example (HungerGames 0.2.0) rewritten on the new API.
 
-**ES**
+**ES — cliente**
+
+- Funciona en **0.0.8-Debug**: arreglados colocar bloques y la comprobación de versión.
+- **Inventario nativo**: desaparecen el inventario, la hotbar y los drops propios del ModLoader; el cliente muestra los
+  del juego y el servidor los controla, así que los ítems de mods ya no se desincronizan, desaparecen ni se duplican.
+- **Mods de servidor en un jugador**: el servidor integrado carga el núcleo del ModLoader (`instance/server`) y los
+  plugins de `instance/plugins`.
+- **Inventario (I)**: la pantalla de inventario del juego deja la ventana gris en 0.0.8-Debug (también sin mods); el
+  ModLoader abre la suya sobre el inventario nativo (clic izquierdo / derecho / Shift, Q y Ctrl+Q, teclas numéricas).
+- **Crafteo (C)** con las recetas del servidor: 2x2 en cualquier sitio y todo en la mesa de crafteo.
+- Cofre, mesa de crafteo y cama se colocan y usan a través del servidor: ventana nativa del cofre guardada con el
+  mundo, la cama marca el punto de reaparición y al romperlos devuelven el ítem.
+- Loot: los bloques vuelven a soltar objetos y el loot de cerdos y zombis lo suelta el servidor.
+- Títulos, action bar, sidebar y autocompletado de comandos del servidor.
+- Para desarrollar mods: `-Dml.autostart=<mundo>`, `-Dml.autorun="/a;/b"`, `/mlinv`.
+
+**ES — servidor**
 
 - Servidor dedicado para el juego **0.0.8-Debug**: el jar del juego ya no tiene `ServerMain`, así que
   ModLoader-Server incluye `ServerBoot` (`java -jar ...-server.jar` o los scripts de inicio). Ejecuta el
@@ -37,6 +80,8 @@
 - API para plugins: constructor de comandos con autocompletado, `ModItems`, `Tasks`, `Configs`,
   títulos / action bar / sidebar, MOTD, `ModdedClientJoinEvent` y `PlayerMeleeEvent`.
 - Canal de control: mensajes nuevos `comp`, `title`, `actionbar`, `sidebar` y `/mluse`.
+- Crafteo sobre el inventario nativo, cofres como contenedores nativos, camas, `/mlplace`
+  (`ModItems.Builder.placesBlock`), loot de bloques y `/clear [jugador] [ítem]`.
 - Ejemplo HungerGames 0.2.0 reescrito con la nueva API.
 
 ## 2026-10-18 — OpenVoxel ModLoader 1.1.0-pre3 (client + server, pre-release)
