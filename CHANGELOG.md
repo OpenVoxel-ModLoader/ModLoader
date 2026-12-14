@@ -1,5 +1,40 @@
 # Change log
 
+## 2026-12-14 — OpenVoxel ModLoader 1.2.1 (client + server, stable, game 0.0.8-Debug of 2026-12-14)
+
+The game published a new **0.0.8-Debug** build on 2026-12-14 under the same version name. 1.2.0 was made for
+the previous build and does not work with the new one (invisible terrain, server mods fail to load). 1.2.1 is
+the same release ported to the new build. Use 1.2.1 with the current 0.0.8-Debug; 1.2.0 only works with the
+October build.
+
+**EN**
+
+- Terrain is visible again: the game now builds chunks in a packed format (texture array, chunk offset), and
+  the ModLoader's fog and light shader has a version for it.
+- ModLoader blocks (crafting table, chest, bed, planks...) have layers in the game's block texture array, so
+  they no longer show up black.
+- Plugin API: the game moved it from `net.openvoxel.server.plugin` to `net.openvoxel.server.api`, and
+  `Player`, `PluginManager` and `CommandManager` are interfaces now. ModLoader-Server, the singleplayer
+  server mods and the HungerGames example are updated. **Server plugins must be recompiled** against the new
+  game jar with the new package names.
+- The game's OpenGL state cache is kept in sync (shader and texture bindings), which could also hide the
+  terrain.
+- New mod-testing option: `-Dml.autojoin=<host>[:port]` joins a server at launch.
+
+**ES**
+
+- El terreno vuelve a verse: el juego ahora guarda los chunks en un formato empaquetado (array de texturas,
+  offset de chunk), y el shader de niebla y luz del ModLoader tiene una versión para él.
+- Los bloques del ModLoader (mesa de crafteo, cofre, cama, tablones...) tienen su capa en el array de texturas
+  del juego, así que ya no salen negros.
+- API de plugins: el juego la movió de `net.openvoxel.server.plugin` a `net.openvoxel.server.api`, y `Player`,
+  `PluginManager` y `CommandManager` ahora son interfaces. ModLoader-Server, los mods de servidor en un jugador y
+  el ejemplo HungerGames están actualizados. **Los plugins de servidor hay que recompilarlos** contra el jar
+  nuevo del juego con los paquetes nuevos.
+- La caché de estado OpenGL del juego se mantiene sincronizada (shader y texturas), algo que también podía
+  ocultar el terreno.
+- Nueva opción para probar mods: `-Dml.autojoin=<host>[:puerto]` entra a un servidor al arrancar.
+
 ## 2026-12-14 — OpenVoxel ModLoader 1.2.0 (client + server, stable, game 0.0.8-Debug)
 
 First stable release for game 0.0.8-Debug. It contains everything in 1.2.0-pre1 (below) plus:
