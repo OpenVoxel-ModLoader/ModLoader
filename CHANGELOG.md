@@ -6,6 +6,11 @@ First stable release for game 0.0.8-Debug. It contains everything in 1.2.0-pre1 
 
 **EN — client**
 
+- Options now include the game's own settings: **Game renderer** (OpenGL / Vulkan, applies on restart) and
+  **Game settings...**, which opens the game's settings screen (its key binds, volume, render distance).
+- No more crash when the game is set to Vulkan: the ModLoader draws with OpenGL, so it starts the game on
+  OpenGL and keeps your Vulkan choice for when you play without mods. VSync is only set when there is an
+  OpenGL context (it used to log `GLFW_NO_CURRENT_CONTEXT`).
 - Mobs, dropped items and the item in your hand are drawn in first person again (they only showed with F5:
   the game leaves its UI shader bound after drawing the crosshair).
 - `ModContext.giveItem` asks the server (`/give`, with its permission and cheat checks) instead of the old
@@ -28,6 +33,12 @@ First stable release for game 0.0.8-Debug. It contains everything in 1.2.0-pre1 
 
 **ES — cliente**
 
+- Las opciones incluyen los ajustes propios del juego: **Renderizador del juego** (OpenGL / Vulkan, se aplica
+  al reiniciar) y **Ajustes del juego...**, que abre la pantalla de ajustes del juego (teclas, volumen,
+  distancia de renderizado).
+- Ya no crashea si el juego está en Vulkan: el ModLoader dibuja con OpenGL, así que arranca el juego en OpenGL
+  y guarda tu elección de Vulkan para cuando juegues sin mods. El VSync solo se aplica si hay contexto OpenGL
+  (antes salía `GLFW_NO_CURRENT_CONTEXT`).
 - Los mobs, los ítems en el suelo y el ítem en la mano vuelven a verse en primera persona (solo salían con
   F5: el juego deja activo su shader de interfaz después de dibujar la mira).
 - `ModContext.giveItem` se lo pide al servidor (`/give`, con sus permisos y trucos) en vez de al inventario
