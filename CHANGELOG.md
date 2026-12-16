@@ -1,5 +1,71 @@
 # Change log
 
+## 2026-12-16 — OpenVoxel ModLoader 1.3.0 (client + server, stable, game 0.0.9-Debug)
+
+First release for game **0.0.9-Debug**. It does not work with 0.0.8-Debug: use 1.2.1 there.
+
+**EN**
+
+- **Item drops are visible.** The ModLoader's OpenGL drawing no longer upsets the game's state cache, so the
+  game's own dropped items (vanilla and mod items) show on the ground. Server drops work again: on 0.0.9 the
+  ModLoader could not reach the game's server, which also broke chest windows and the cursor stack.
+- **Mobs and the hand keep rendering behind the pause menu and inventories.** The empty hand is a normal arm
+  instead of the game's debug skin, and held items have some thickness.
+- **New inventories, in the game's style.** Survival: player preview, armor, hand crafting, storage and
+  hotbar. Creative: 8 tabs, search and every item, including mod items (armor in the Combat tab), plus the
+  armor slots. Hearts and hunger are hidden in Creative and switch live with `/gamemode`.
+- **Full mouse handling** in every inventory: pick up and place, swap, merge, drag to spread (left splits
+  evenly, right places one each), right-click half or one, shift-click quick move, double-click collect,
+  number keys, Q / Ctrl+Q, and clicking outside to drop. All server-authoritative.
+- **Armor**: the game has no armor slots, so the ModLoader server keeps armor per world.
+- **New crafting screen, our own design** (no 3x3 grid): categories, search, one card per recipe with
+  have/need counts, buttons for 1, x5 and All, a short crafting queue with progress, and recipes that are
+  discovered as you collect their ingredients (saved per world). Stations still apply (crafting table).
+- **ModLoader protocol v2**: client and server exchange a protocol version and feature flags at join
+  (`inv.drag`, `inv.collect`, `inv.pick`, `armor`, `craft.v2`). On a server without ModLoader, or with 1.2,
+  the client falls back to the game's own slot clicks and hides what that server can't do. Documented in the
+  Javadoc (`net` packages).
+- **Menus and Options** use the game's colours, buttons and logo; Options has categories (video, audio,
+  gameplay, appearance, controls).
+- Uses the game's new SoundEngine for block and UI sounds when present, and follows the game's own game modes.
+- A missing item icon no longer crashes the game (placeholder, logged once). 0.0.9 registers `potion` without
+  its texture, so it is hidden from the creative list.
+- New testing options: `-Dml.debuginv=<steps>` (simulated mouse), `-Dml.icontest=true` (draws every creative
+  icon once), `-Dml.debugdrops=true`.
+
+**ES**
+
+- **Los ítems tirados se ven.** El dibujo OpenGL del ModLoader ya no desordena la caché de estado del juego, así
+  que los ítems tirados del propio juego (vanilla y de mods) aparecen en el suelo. Los drops del servidor vuelven a
+  funcionar: en 0.0.9 el ModLoader no encontraba el servidor del juego, y eso rompía también los cofres y el ítem
+  del cursor.
+- **Los mobs y la mano se siguen viendo detrás del menú de pausa y de los inventarios.** La mano vacía es un brazo
+  normal en vez de la skin de depuración del juego, y los ítems en la mano tienen grosor.
+- **Inventarios nuevos, con el estilo del juego.** Supervivencia: jugador, armadura, crafteo a mano, almacén y
+  hotbar. Creativo: 8 pestañas, búsqueda y todos los ítems, también los de mods (la armadura en la pestaña Combat),
+  más las casillas de armadura. Los corazones y el hambre se ocultan en creativo y cambian al momento con
+  `/gamemode`.
+- **Manejo completo con el ratón** en todos los inventarios: coger y colocar, intercambiar, juntar, arrastrar
+  para repartir (izquierdo reparte a partes iguales, derecho deja uno en cada casilla), clic derecho para la mitad
+  o uno, Shift+clic para mover rápido, doble clic para juntar, teclas numéricas, Q / Ctrl+Q y clic fuera para
+  tirar. Todo lo valida el servidor.
+- **Armadura**: el juego no tiene casillas de armadura, así que la guarda el servidor del ModLoader por mundo.
+- **Pantalla de crafteo nueva, con diseño propio** (sin cuadrícula 3x3): categorías, búsqueda, una tarjeta por
+  receta con lo que tienes y lo que necesitas, botones 1, x5 y Todo, una cola corta con progreso, y recetas que se
+  descubren al recoger sus ingredientes (guardadas por mundo). Las estaciones siguen contando (mesa de crafteo).
+- **Protocolo ModLoader v2**: al entrar, cliente y servidor intercambian versión de protocolo y funciones
+  (`inv.drag`, `inv.collect`, `inv.pick`, `armor`, `craft.v2`). En un servidor sin ModLoader, o con 1.2, el
+  cliente usa los clics nativos del juego y oculta lo que ese servidor no puede hacer. Documentado en el Javadoc
+  (paquetes `net`).
+- **Menús y Opciones** con los colores, botones y logo del juego; Opciones por categorías (vídeo, audio,
+  jugabilidad, apariencia, controles).
+- Usa el nuevo SoundEngine del juego para los sonidos de bloques e interfaz cuando existe, y sigue los modos de
+  juego del propio juego.
+- Un icono de ítem que falta ya no cierra el juego (icono de reemplazo, avisado una vez). La 0.0.9 registra
+  `potion` sin su textura, así que se oculta del creativo.
+- Opciones nuevas para pruebas: `-Dml.debuginv=<pasos>` (ratón simulado), `-Dml.icontest=true` (dibuja una vez
+  todos los iconos del creativo), `-Dml.debugdrops=true`.
+
 ## 2026-12-14 — OpenVoxel ModLoader 1.2.1 (client + server, stable, game 0.0.8-Debug of 2026-12-14)
 
 The game published a new **0.0.8-Debug** build on 2026-12-14 under the same version name. 1.2.0 was made for
